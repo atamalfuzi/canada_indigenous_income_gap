@@ -16,7 +16,7 @@ The results describe a gap and what goes with it in these files. They do not sho
 - **Measured characteristics explain part of the gap.** Differences in age, education, language, marital status, area and household size account for roughly a third to a half of the wage gap among men, and roughly 60% or more among women. Education is the largest part.
 - **The average hides large differences.** The largest gaps are among registered men who are members of a First Nation or band: about 39% lower wages in 2006 and 26% lower in 2021.
 - **2021 is partly a pandemic year.** Income in the 2021 Census is from 2020 and includes federal pandemic benefits, which more Indigenous people received. Taking them out removes about two thirds of the 2016 to 2021 narrowing in men's total income.
-- **The earlier 2006 results reproduce closely, though not exactly.** The sample in Python is 0.7% larger, for a reason I could not trace.
+- **The earlier 2006 results reproduce closely, though not exactly.** The sample in Python is 0.8% larger, for a reason I could not trace.
 
 ## The most important caution
 
@@ -171,7 +171,7 @@ Even then the men's wage gap narrows, from 29% to 17%. This is only a rough chec
 - **2011 is a different kind of survey.** The 2011 National Household Survey was voluntary, and 68.6% of households responded, against 95.7% for the 2021 long-form census. It is shown with a hollow point in the charts.
 - **Coverage of reserves changes.** The number of reserves and settlements not fully counted was 22 in 2006, 36 in 2011, 14 in 2016 and 63 in 2021. The public files can't restrict to communities counted in every year, as Statistics Canada advises. In 2021, 23.1% of people living on reserve did not respond to the long form.
 - **Where income data come from changed.** In 2006 and 2011, people could report income on the form or let Statistics Canada use their tax records. In 2016 and 2021, income comes only from tax and benefit records. Among people on reserves and in remote areas, the share matched to such a record fell from 82% in 2016 to 67% in 2021, and income for people not matched is filled in statistically. This may matter most for registered band members, whose total income gap moved the most.
-- **People without income or wages are left out.** The share of Indigenous people with at least $1,000 in wages is lower than in the comparison group, and that difference did not shrink: 8.0 percentage points among men in 2006 and 9.1 in 2021, and 8.1 and 10.3 among women. The gaps above are among people with wages.
+- **People without income or wages are left out.** The share of Indigenous people with at least $1,000 in wages is lower than in the comparison group, and that difference did not shrink: 7.9 percentage points among men in 2006 and 9.1 in 2021, and 8.1 and 10.3 among women. The gaps above are among people with wages.
 - **Incomes are rounded and capped.** To protect privacy, every file rounds income to the nearest $1,000 ($10,000 above $100,000) and replaces very high incomes with group averages. So the $100 cut-off from the earlier analysis works as a $1,000 cut-off.
 - **Sex and gender.** The 2021 file records gender as woman or man and has no sex variable. Earlier files record sex.
 - **The area measure is broad.** It separates 11 large cities, a group of smaller cities, and the rest of Canada. It has no province, North or reserve breakdown.
@@ -181,7 +181,7 @@ Even then the men's wage gap narrows, from 29% to 17%. This is only a rough chec
 ## How it was done
 
 - **Gaps.** Weighted least squares regressions of log income or log wages on an Indigenous indicator and the six sets of characteristics, run separately for women and men in each year. A coefficient b is turned into a per cent with 100 × (e^b − 1). The log-point estimates and standard errors are in `output/gaps.csv`.
-- **Margins of error.** Standard errors use the replicate weights in each file and the method in each user guide: 8 groups in 2006 and 2011, and 16 groups in 2016 and 2021, with the 2021 adjustment. Ordinary robust standard errors, in `output/sensitivity.csv`, are of similar size, and none of the changes described above depends on which is used.
+- **Margins of error.** Standard errors use the replicate weights in each file and the method in each user guide: 8 groups in 2006 and 2011, and 16 groups in 2016 and 2021, with the 2021 adjustment. Ordinary robust standard errors, in `output/sensitivity.csv`, are of similar size, and none of the changes described above depends on which is used. With only 8 groups, a 95% range for 2006 and 2011 would be about 2.4 standard errors either way rather than the 2 shown, so those years' margins are about a fifth too narrow.
 - **Decomposition.** A two-fold Oaxaca-Blinder decomposition with each group's coefficients in turn. The part linked to each characteristic adds up its categories, so it doesn't depend on which category is left out.
 - **Groups.** The indicators from the earlier analysis, entered together in one regression with the same characteristics.
 - **Pandemic check.** Total income less the 2021 file's emergency and recovery benefits variable.
@@ -223,7 +223,6 @@ On Linux or macOS use `.venv/bin/` instead of `.venv/Scripts/`. The estimation t
 | `estimate.py` | Reproduces the earlier 2006 results, then writes the gap, decomposition, group, sensitivity and same-birth-year tables to `output/` |
 | `figures.py` | Draws the charts in `figures/` |
 | `tests/` | Checks the code mappings, the regressions against statsmodels, that the decomposition adds up, the margin-of-error formula and the reproduction |
-| `SITE.md` | Proposed text for a portfolio page |
 
 ## Sources
 
