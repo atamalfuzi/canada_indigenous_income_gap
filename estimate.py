@@ -37,9 +37,8 @@ def dummies(column):
     return pd.get_dummies(column, prefix=column.name, dtype=float).iloc[:, 1:]
 
 
-def wls(y, x, w=None):
+def wls(y, x, w):
     """Coefficients. A category empty in a small replicate gets the minimum-norm solution rather than an error."""
-    w = np.ones(len(y)) if w is None else w
     return np.linalg.lstsq((x * w[:, None]).T @ x, (x * w[:, None]).T @ y, rcond=None)[0]
 
 

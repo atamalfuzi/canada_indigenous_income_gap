@@ -18,7 +18,6 @@ plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.rig
                      "axes.axisbelow": True, "legend.frameon": False})
 SOURCE = "Source: Statistics Canada, individuals public use microdata files, 2006, 2011 (National Household Survey), 2016 and 2021."
 SAMPLE = "Census years; income is from the year before. Canadian citizens by birth aged 25 to 64 who speak an official language."
-INCOME_YEARS = ["2005", "2010", "2015", "2020"]
 
 
 def save(fig, name, title, subtitle, caption):
@@ -57,8 +56,8 @@ def line(ax, t, y, se, colour, label):
     ax.scatter(t.year, middle, s=45, color=[("white" if x == 2011 else colour) for x in t.year], edgecolor=colour, linewidth=1.6, zorder=3)
 
 
-def gaps():
-    g, checks = pd.read_csv(OUTPUT / "gaps.csv"), pd.read_csv(OUTPUT / "sensitivity.csv")
+def gaps(g):
+    checks = pd.read_csv(OUTPUT / "sensitivity.csv")
     fig, axes = panels()
     for (outcome, sex), t in g.groupby(["outcome", "sex"]):
         ax = cell(axes, outcome, sex)
@@ -79,8 +78,7 @@ def gaps():
          f"The people reporting an identity changed across these years, so this is not one group followed over time. {SOURCE}")
 
 
-def decomposition():
-    g = pd.read_csv(OUTPUT / "gaps.csv")
+def decomposition(g):
     fig, axes = panels(bottom=0.19, ylabel="Log points (−0.1 is about 10% lower)")
     for (outcome, sex), t in g.groupby(["outcome", "sex"]):
         ax = cell(axes, outcome, sex)
@@ -98,8 +96,7 @@ def decomposition():
          f"earlier disadvantage. {SOURCE}")
 
 
-def characteristics():
-    g = pd.read_csv(OUTPUT / "gaps.csv")
+def characteristics(g):
     fig, axes = plt.subplots(2, 2, figsize=(10, 8.2), sharex=True, sharey=True)
     fig.subplots_adjust(left=0.15, right=0.975, top=0.86, bottom=0.2, hspace=0.16, wspace=0.07)
     families = list(CONTROLS)
@@ -169,8 +166,9 @@ def identity():
 
 if __name__ == "__main__":
     FIGURES.mkdir(exist_ok=True)
-    gaps()
-    decomposition()
-    characteristics()
+    gap_data = pd.read_csv(OUTPUT / "gaps.csv")
+    gaps(gap_data)
+    decomposition(gap_data)
+    characteristics(gap_data)
     groups()
     identity()

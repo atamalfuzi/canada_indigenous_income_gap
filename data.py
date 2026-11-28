@@ -17,7 +17,6 @@ FILES = {2006: ("cen06_ind_95m0028x_part_rec06.zip", "Individual file/indiv_pumf
          2011: ("nhs11_ind_99m0001x_part_enm11.zip", "Individual file/data_donnees.dat"),
          2016: ("cen16_ind_98m0001x_part_rec16.zip", "2016 Census Individuals PUMF 98M0001X Recensement 2016 FMGD des particuliers/data_donnees_2016_ind.dat"),
          2021: ("cen21_ind_98m0001x_part_rec21.zip", "data_donnees_2021_ind_v2.csv")}
-INCOME_YEAR = {2006: 2005, 2011: 2010, 2016: 2015, 2021: 2020}
 # Random groups and the divisor each user guide gives for their squared deviations (section on sampling variability).
 REPLICATES = {2006: (8, 56), 2011: (8, 56), 2016: (16, 240), 2021: (16, 35)}
 
